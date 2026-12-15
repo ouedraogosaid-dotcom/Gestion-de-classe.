@@ -2107,6 +2107,7 @@ body.leger .appbar, body.leger .bottomnav{backdrop-filter:none; -webkit-backdrop
           </select>
         </div>
         <div class="field mini" style="min-width:200px" id="cartesMoisWrap"><label for="f_mois2">Composition</label><select id="f_mois2"></select></div>
+        <div class="field mini" style="min-width:190px" id="cartesOrdreWrap"><label for="f_ordre">Ordre des élèves</label><select id="f_ordre"><option value="merite">Par ordre de mérite</option><option value="alpha">Par ordre alphabétique</option></select></div>
         <div class="field mini" style="min-width:190px" id="cartesModeleWrap"><label for="f_modele">Présentation</label><select id="f_modele"><option value="deux">2 bulletins par feuille</option><option value="un">1 bulletin par feuille (grand)</option></select></div>
         <button class="btn btn-sm" type="button" id="btnSelection">Élèves : tous</button>
         <button class="btn btn-sm" type="button" id="btnWhatsApp"><svg class="ic"><use href="#i-envoyer"/></svg>Envoyer aux parents</button>
@@ -3982,6 +3983,16 @@ function pageStatsHtml(p){
     + '</div></div>';
 }
 
+/* ordre des élèves sur le tableau des notes et les résultats de fin d'année (par défaut : mérite) */
+var CLE_ORDRE = "registre.ordreFeuilles";
+function ordreFeuilles(){ var v = null; try{ v = localStorage.getItem(CLE_ORDRE); }catch(e){} return v === "alpha" ? "alpha" : "merite"; }
+function parMerite(liste, rangs){
+  var pos = {}; liste.forEach(function(e, i){ pos[e.id] = i; });
+  return liste.slice().sort(function(a, b){
+    var ra = rangs[a.id] || 1e9, rb = rangs[b.id] || 1e9;
+    return ra !== rb ? ra - rb : pos[a.id] - pos[b.id];
+  });
+}
 function buildCartes(){
   var stage = el("cartesStage");
   if(!stage || !vueOuImpression("cartes")) return;
@@ -3993,6 +4004,7 @@ function buildCartes(){
   }
   if(mode === "annee"){
     var cla = classementAnnuel();
+    if(ordreFeuilles() === "merite") liste = parMerite(liste, cla.rangs);
     var pa = Math.max(1, Math.ceil(liste.length / LIGNES_PAR_PAGE));
     for(var k = 0; k < pa; k++){
       html += pageAnneeHtml(liste.slice(k*LIGNES_PAR_PAGE, (k+1)*LIGNES_PAR_PAGE), cla, k*LIGNES_PAR_PAGE, pa);
@@ -4000,6 +4012,7 @@ function buildCartes(){
   } else if(mode === "stats"){
     html = pageStatsHtml(periodeStatsForcee || state.notes.mois);
   } else if(mode === "tableau" || mode === "tableaustats"){
+    if(ordreFeuilles() === "merite") liste = parMerite(liste, cl.rangs);
     var pages = Math.max(1, Math.ceil(liste.length / LIGNES_PAR_PAGE));
     for(var p = 0; p < pages; p++){
       html += pageTableauHtml(liste.slice(p*LIGNES_PAR_PAGE, (p+1)*LIGNES_PAR_PAGE), cl, p*LIGNES_PAR_PAGE, liste.length, pages);
@@ -4872,6 +4885,7 @@ el("btnViderMois").addEventListener("click", function(){
   });
 });
 el("f_cartesMode").addEventListener("change", function(){ majTitreCartes(); buildCartes(); fitCartes(); majFab(); });
+el("f_ordre").addEventListener("change", function(){ try{ localStorage.setItem(CLE_ORDRE, this.value); }catch(e){} buildCartes(); fitCartes(); });
 
 /* ---------- navigation : 5 rubriques, chacune avec ses vues ---------- */
 /* v2.5 : fonctions retirées à la demande du maître. Leurs données restent dans le dossier et la sauvegarde ;
@@ -4957,6 +4971,8 @@ function majTitreCartes(){
   el("cartesTitre").textContent = TITRES_CARTES[m] || "Document";
   el("cartesMoisWrap").classList.toggle("is-hidden", m === "annee");
   el("cartesModeleWrap").classList.toggle("is-hidden", m !== "cartes");
+  el("cartesOrdreWrap").classList.toggle("is-hidden", m === "cartes" || m === "stats");
+  el("f_ordre").value = ordreFeuilles();
   el("btnSelection").classList.toggle("is-hidden", m !== "cartes");
   el("btnWhatsApp").classList.toggle("is-hidden", m !== "cartes");
   el("f_modele").value = dossier.modeleBulletin;
@@ -7756,6 +7772,7 @@ el("acInstallBtn").addEventListener("click", function(){
 
 /* ---------- « Quoi de neuf » après une mise à jour ---------- */
 var NOUVEAUTES = [
+  ["2.7.1", ["Tableau des notes et résultats de fin d'année rangés par ordre de mérite (choix « Ordre des élèves » : mérite ou alphabétique)"]],
   ["2.7.0", ["Tableau des notes et résultats de fin d'année : la feuille remplit toute la page A4, avec une écriture plus grande, un résumé (moyenne, plus forte et plus faible, réussite) et la place des signatures","Nouvelle feuille « Statistiques de la composition » sur une page A4 (Documents › Compositions, ou Imprimer depuis Statistiques), et « Tableau des notes + statistiques »","PDF « Envoyer » plus net"]],
   ["2.6.1", ["Aide : nouvelles questions sur l'enregistrement, la sauvegarde de sécurité, la restauration et la corbeille"]],
   ["2.6.0", ["Cahier journal : compteur d'exécution du programme (leçons et séances faites, prévues, restantes, reportées), en haut du cahier et en document « État d'exécution du programme »","Une séance plus récente marquée Faite valide automatiquement les séances précédentes de la discipline","Semaine bis : « Reprendre en semaine bis » refait la même page à de nouvelles dates et décale la suite","Import de la répartition : vous choisissez le lundi de départ"]],
@@ -9065,7 +9082,7 @@ function tableauMatieresEleve(e){
 }
 
 /* ---------- réglages d'apparence (propres à ce téléphone) ---------- */
-var APP_VERSION = "2.7.0";
+var APP_VERSION = "2.7.1";
 var PREFS = "tabrecap.prefs";
 function lirePrefs(){ try{ return JSON.parse(localStorage.getItem(PREFS) || "{}") || {}; }catch(e){ return {}; } }
 function ecrirePrefs(p){ try{ localStorage.setItem(PREFS, JSON.stringify(p)); }catch(e){} }

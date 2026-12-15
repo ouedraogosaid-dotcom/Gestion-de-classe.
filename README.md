@@ -43,6 +43,7 @@ Si le navigateur est réinitialisé ou le téléphone perdu, elles sont perdues 
 
 ## Historique
 
+- **2.7.1** — Tableau des notes et résultats de fin d'année rangés par ordre de mérite par défaut (rang 1 en haut, ex aequo dans l'ordre alphabétique, élèves sans note à la fin) ; choix « Ordre des élèves » (mérite / alphabétique), retenu sur le téléphone.
 - **2.7.0** — Feuilles A4 pleine page : tableau des notes (écriture adaptée au nombre d'élèves, rang 1er/2e, moyennes sous la moyenne en rouge, résumé effectif/moyenne/plus forte-plus faible/réussite, signatures du maître et du directeur — une seule si c'est la même personne) et résultats de fin d'année ; nouvelle feuille « Statistiques de la composition » (cartes, répartition, matières, garçons/filles, 5 meilleurs, élèves sous la moyenne) et « Tableau des notes + statistiques » ; l'impression depuis l'onglet Statistiques utilise cette feuille ; PDF « Envoyer » plus net (résolution ×3 jusqu'à 6 pages, JPEG 0,92).
 - **2.6.1** — Aide : FAQ sauvegarde (enregistrement local, sauvegarde de sécurité, restauration, corbeille).
 - **2.6.0** — Cahier journal : exécution du programme (Faite + validation automatique des séances antérieures de la même discipline, reportées à part ; totaux tapés leçons/séances ou déduits des répartitions ; résumé, détail par discipline, document « État d'exécution du programme ») ; semaines bis (semaines[k].bis = page reprise, même page, décalage des semaines suivantes congés sautés, retrait réversible) ; import : choix du lundi de départ (proposé selon la numérotation du cahier).
