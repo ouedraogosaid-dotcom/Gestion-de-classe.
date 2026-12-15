@@ -1391,6 +1391,53 @@ body.leger .appbar, body.leger .bottomnav{backdrop-filter:none; -webkit-backdrop
 .jb-total{margin-top:10px; border-color:var(--ok)}
 .jb-vide{opacity:.75}
 .doc-page.exec th{white-space:normal !important; line-height:1.15} .doc-page.exec td{text-align:center} .doc-page.exec td.nm2{text-align:left} .doc-page.exec tr.tot td{font-weight:700}
+/* ---- 2.7 : feuilles de notes qui remplissent la page A4 ---- */
+.notes-page.np-plein{height:100%; display:flex; flex-direction:column; box-sizing:border-box; padding:5mm 5mm 4mm}
+.notes-page.np-plein .eo-np{font-size:10.5px; margin-bottom:3mm}
+.notes-page.np-plein .eo-np .eo-c img{height:19mm; max-width:26mm}
+.notes-page.np-plein .np-title{font-size:21px; padding:2.4mm 0; letter-spacing:.12em}
+.notes-page.np-plein .np-title sup{font-size:.55em}
+.notes-page.np-plein .np-meta{font-size:11px; padding:1.6mm 2.6mm; gap:12px}
+.notes-page.np-plein .np-meta i{font-size:8.5px}
+.notes-page.np-plein .np-zone{flex:1 1 auto; min-height:0; margin-top:3mm; display:flex}
+.notes-page.np-plein .np-zone table.np{margin-top:0; height:100%; width:100%; table-layout:fixed; border-collapse:collapse}
+.notes-page.np-plein table.np th, .notes-page.np-plein table.np td{font-size:var(--fs,12px); padding:0 3px; height:auto; line-height:1.15}
+.notes-page.np-plein table.np thead th{font-size:calc(var(--fs,12px) - 2px); padding:1.6mm 1px; line-height:1.1; font-weight:700; text-transform:none; letter-spacing:0; white-space:normal}
+.notes-page.np-plein table.np td.nm2{padding-left:2mm; line-height:1.1}
+.notes-page.np-plein table.np td.n{text-align:center; color:#555}
+.notes-page.np-plein table.np td.r{font-weight:700}
+.notes-page.np-plein table.np td.r.bas{color:#b3261e}
+.notes-page.np-plein table.np td sup{font-size:.6em}
+.notes-page.np-plein .np-leg{margin-top:3mm; border:1px solid #8a8272 !important; font-size:10.5px; padding:1.6mm 2.6mm; display:flex; flex-wrap:wrap; gap:4px 14px}
+.notes-page.np-plein .np-leg i{font-style:normal; color:#444; text-transform:uppercase; font-size:8.5px; letter-spacing:.08em; margin-right:3px}
+.np-resume{display:grid; grid-template-columns:repeat(4,1fr); margin-top:2.5mm; border:1px solid #8a8272 !important}
+.np-resume > div{padding:1.8mm 2.6mm; border-right:1px solid #8a8272 !important; font-size:9.5px; color:#444}
+.np-resume > div:last-child{border-right:0}
+.np-resume b{display:block; font-size:14px; color:#111; margin-top:.6mm; font-weight:700}
+.np-signs{display:flex; justify-content:space-between; margin-top:5mm; min-height:25mm; font-size:11.5px; color:#111}
+.np-signs > div{width:45%; text-align:center}
+.np-signs.seul > div{margin-left:auto}
+.np-signs u{text-decoration:none; font-weight:600; border-bottom:1px solid #111 !important; padding-bottom:.5mm}
+.np-signs b{display:block; margin-top:15mm; font-weight:700}
+/* statistiques d'une composition sur une feuille A4 */
+.st-a4 .st-sous{text-align:center; font-size:11px; color:#333; margin:2mm 0 0}
+.st-a4 .st-cartes{display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; margin-top:3.5mm}
+.st-a4 .st-carte{border:1px solid #cfc9b8 !important; border-radius:2.5mm; padding:2.6mm 3mm; font-size:10px; color:#555}
+.st-a4 .st-carte b{display:block; font-size:24px; color:#111; margin:.6mm 0; font-weight:700}
+.st-a4 h4{font-size:14px; margin:5.5mm 0 0; padding-bottom:1.4mm; border-bottom:1px solid #ddd !important; color:#111; font-weight:700}
+.st-a4 h4 small{font-weight:400; font-size:10px; color:#666; margin-left:2mm}
+.st-a4 .st-bars{margin-top:2.4mm}
+.st-a4 .st-bar{display:grid; grid-template-columns:34mm 1fr 32mm; align-items:center; gap:3.5mm; margin-bottom:2.3mm; font-size:12.5px; color:#111}
+.st-a4 .st-bar .l{text-align:right; font-weight:600; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.st-a4 .st-bar .t{height:5.6mm; background:#edeff2; border-radius:1.4mm; overflow:hidden; display:block}
+.st-a4 .st-bar .f{display:block; height:100%; border-radius:1.4mm}
+.st-a4 table.st-t{width:100%; border-collapse:collapse; margin-top:1.5mm; font-size:11px}
+.st-a4 table.st-t th, .st-a4 table.st-t td{border:0; border-bottom:1px solid #e2ded2 !important; padding:1.2mm 1.5mm; text-align:center; background:none}
+.st-a4 table.st-t th{font-size:10px; color:#444}
+.st-a4 table.st-t th:first-child, .st-a4 table.st-t td:first-child{text-align:left}
+.st-a4 .st-duo{display:grid; grid-template-columns:1fr 1fr; gap:7mm}
+.st-a4 ol{margin:2mm 0 0 5mm; padding:0; font-size:11.5px; line-height:1.55; color:#111}
+.st-a4 .st-rien{font-size:11px; color:#666; margin-top:2mm}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2054,6 +2101,8 @@ body.leger .appbar, body.leger .bottomnav{backdrop-filter:none; -webkit-backdrop
           <select id="f_cartesMode">
             <option value="cartes">Bulletins scolaires (2 par feuille)</option>
             <option value="tableau">Tableau des notes de la classe</option>
+            <option value="stats">Statistiques de la composition</option>
+            <option value="tableaustats">Tableau des notes + statistiques</option>
             <option value="annee">Résultats de fin d'année</option>
           </select>
         </div>
@@ -3801,10 +3850,11 @@ function pageAnneeHtml(liste, cl, depart, pages){
       + '<td class="r">'+(a.moyComp==null?"":nombreFr(a.moyComp,2))+'</td>'
       + '<td class="r">'+(estCM2() ? esc(resultatCepe(e)) : (a.passage==null?"":nombreFr(a.passage,2)))+'</td>'
       + '<td class="r">'+(a.annuelle==null?"":nombreFr(a.annuelle,2))+'</td>'
-      + '<td class="r">'+(cl.rangs[e.id]||"")+'</td>'
+      + '<td class="r">'+rangSupA4(cl.rangs[e.id])+'</td>'
       + '<td class="v">'+esc(decision(a, e))+'</td></tr>';
   }).join("");
-  return '<div class="a4"><div class="notes-page">' + enteteOfficiel("eo-np")
+  var dernier = depart + liste.length >= nommes().length;
+  return '<div class="a4"><div class="notes-page np-plein" style="--fs:' + policeA4(liste.length, dernier, 13) + '">' + enteteOfficiel("eo-np")
     + '<div class="np-title">Résultats de fin d\'année</div>'
     + '<div class="np-meta"><span><i>DRENA</i> '+esc(state.meta.drena||"…")+'</span>' +
     '<span><i>I.E.P.P.</i> '+esc(state.meta.inspection||"…")+'</span>'
@@ -3814,51 +3864,121 @@ function pageAnneeHtml(liste, cl, depart, pages){
     +   '<span><i>Échelle</i> sur '+b+'</span>'
     +   '<span><i>Admission à</i> '+nombreFr(state.notes.seuil,2)+'</span>'
     +   '<span style="margin-left:auto"><i>Page</i> '+(Math.floor(depart/LIGNES_PAR_PAGE)+1)+' / '+pages+'</span></div>'
-    + '<table class="np">'+cols+head+corps+'</table>'
-    + '<div class="np-meta" style="border-top:1px solid #8a8272 !important;margin-top:2mm">'
+    + '<div class="np-zone"><table class="np">'+cols+'<thead>'+head+'</thead><tbody>'+corps+'</tbody></table></div>'
+    + '<div class="np-meta" style="border-top:1px solid #8a8272 !important;margin-top:3mm">'
     +   '<span><b>Moyenne annuelle</b> = ' + esc(formuleAnnuelle()) + '</span></div>'
     + '<div class="np-meta" style="border-top:0 !important">'
     +   '<span>Élèves classés : '+cl.sur+'</span><span>Admis(e)s : '+cl.admis+'</span>'
     +   '<span>Moyenne de la classe : '+(cl.moyenneClasse==null?"—":nombreFr(cl.moyenneClasse,2)+" / "+b)+'</span>'
-    +   '<span style="margin-left:auto">Le Directeur : '+esc(state.meta.directeur||"…")+'</span></div>'
+    +   '</div>'
+    + (dernier ? signaturesA4() : '')
     + '</div></div>';
 }
 
+/* ---- 2.7 : feuilles de notes A4 pleine page (aperçu, impression et PDF) ---- */
+/* taille d'écriture selon le nombre de lignes : la dernière feuille garde la place du résumé et des signatures */
+function policeA4(n, dernier, max){ var h = (dernier ? 600 : 800) / (Math.max(n, 6) + 1.4); return Math.max(10, Math.min(max || 15, h * 0.62)).toFixed(1) + "px"; }
+function rangSupA4(r){ return r ? r + "<sup>" + (r === 1 ? "er" : "e") + "</sup>" : ""; }
+function metaNotesA4(depart, pages, extra){
+  var m = state.meta, an = (m.an1 || "") + (m.an2 ? "–" + m.an2 : "");
+  return '<div class="np-meta"><span><i>DRENA</i> ' + esc(m.drena || "…") + '</span>'
+    + '<span><i>I.E.P.P.</i> ' + esc(m.inspection || "…") + '</span>'
+    + '<span><i>E.P.P.</i> ' + esc(m.ecole || "…") + '</span>'
+    + '<span><i>Classe</i> ' + esc(m.classe || "…") + '</span>'
+    + '<span><i>Année</i> ' + esc(an || "…") + '</span>'
+    + (extra || "")
+    + (pages ? '<span style="margin-left:auto"><i>Page</i> ' + (Math.floor(depart / LIGNES_PAR_PAGE) + 1) + ' / ' + pages + '</span>' : '')
+    + '</div>';
+}
+function memePersonne(a, b){ return cleNom(a || "") !== "" && cleNom(a || "") === cleNom(b || ""); }
+function signaturesA4(){
+  var m = state.meta, l = [["Le Maître chargé du cours", m.maitre]];
+  if(!memePersonne(m.maitre, m.directeur)) l.push(["Le Directeur", m.directeur]);
+  return '<div class="np-signs' + (l.length === 1 ? ' seul' : '') + '">'
+    + l.map(function(x){ return '<div><u>' + x[0] + '</u><b>' + esc(x[1] || "") + '</b></div>'; }).join("") + '</div>';
+}
+function resumeA4(cl, b){
+  var moys = cl.liste.map(function(x){ return x.b.moy; }), ok = moys.filter(function(v){ return v >= b / 2; }).length;
+  var max = moys.length ? Math.max.apply(null, moys) : null, min = moys.length ? Math.min.apply(null, moys) : null;
+  return '<div class="np-resume">'
+    + '<div>Effectif noté<b>' + cl.sur + '</b></div>'
+    + '<div>Moyenne de la classe<b>' + (cl.moyenneClasse == null ? "—" : nombreFr(cl.moyenneClasse, 2) + " / " + b) + '</b></div>'
+    + '<div>Plus forte / plus faible<b>' + (max == null ? "—" : nombreFr(max, 2) + " / " + nombreFr(min, 2)) + '</b></div>'
+    + '<div>À la moyenne ou plus<b>' + ok + ' / ' + cl.sur + (cl.sur ? ' (' + Math.round(ok / cl.sur * 100) + ' %)' : '') + '</b></div>'
+    + '</div>';
+}
 function pageTableauHtml(liste, cl, depart, total, pages){
   var act = matieresActives(), b = echelleMoyenne();
-  var an = (state.meta.an1 || "") + (state.meta.an2 ? "–" + state.meta.an2 : "");
-  var head = '<tr><th class="n">N°</th><th>Nom et prénoms</th>'
+  var dernier = depart + liste.length >= total;
+  var totalPossible = 0; act.forEach(function(m){ totalPossible += baremeMat(m.code); });
+  var head = '<thead><tr><th class="n">N°</th><th style="text-align:left;padding-left:2mm">Nom et prénoms</th>'
     + act.map(function(m){ return '<th class="v">'+esc(m.ab)+' /'+baremeMat(m.code)+'</th>'; }).join("")
-    + '<th class="v">Total</th><th class="v">Moy.</th><th class="v">Rang</th></tr>';
+    + '<th class="v">Total<br>/' + totalPossible + '</th><th class="v">Moy.<br>/' + b + '</th><th class="v">Rang</th></tr></thead>';
   var corps = liste.map(function(e, i){
     var bi = bilan(e);
     return '<tr><td class="n">'+(depart+i+1)+'</td><td class="nm2">'+esc(e.nom)+'</td>'
       + act.map(function(m){ var v = noteDe(e, m.code); return '<td class="v">'+(v==null?"":nombreFr(v))+'</td>'; }).join("")
       + '<td class="r">'+(bi.nb?nombreFr(bi.tot):"")+'</td>'
-      + '<td class="r">'+(bi.nb?nombreFr(bi.moy,2):"")+'</td>'
-      + '<td class="r">'+(cl.rangs[e.id]||"")+'</td></tr>';
+      + '<td class="r'+(bi.nb && bi.moy < b / 2 ? ' bas' : '')+'">'+(bi.nb?nombreFr(bi.moy,2):"")+'</td>'
+      + '<td class="r">'+rangSupA4(cl.rangs[e.id])+'</td></tr>';
   }).join("");
   var lc = act.length;
-  var largeurMat = (55 / Math.max(1, lc)).toFixed(2) + "%";
-  var cols = '<colgroup><col style="width:3.5%"><col style="width:24%">'
+  var largeurMat = (47.5 / Math.max(1, lc)).toFixed(2) + "%";
+  var cols = '<colgroup><col style="width:4.5%"><col style="width:26%">'
     + act.map(function(){ return '<col style="width:' + largeurMat + '">'; }).join("")
-    + '<col style="width:6%"><col style="width:6%"><col style="width:5.5%"></colgroup>';
-  return '<div class="a4"><div class="notes-page">' + enteteOfficiel("eo-np")
-    + '<div class="np-title">'+esc(libellePeriode(state.notes.mois))+'</div>'
-    + '<div class="np-meta"><span><i>DRENA</i> '+esc(state.meta.drena||"…")+'</span>' +
-    '<span><i>I.E.P.P.</i> '+esc(state.meta.inspection||"…")+'</span>'
-    +   '<span><i>E.P.P.</i> '+esc(state.meta.ecole||"…")+'</span>'
-    +   '<span><i>Classe</i> '+esc(state.meta.classe||"…")+'</span>'
-    +   '<span><i>Année</i> '+esc(an||"…")+'</span>'
-    +   '<span><i>Barème</i> sur '+b+'</span>'
-    +   '<span style="margin-left:auto"><i>Page</i> '+(pages>1?(Math.floor(depart/LIGNES_PAR_PAGE)+1)+" / "+pages:"1 / 1")+'</span></div>'
-    + '<table class="np">'+cols+head+corps+'</table>'
-    + '<div class="np-meta" style="border-top:1px solid #8a8272 !important;margin-top:2mm">'
-    +   act.map(function(m){ return '<span><i>'+esc(m.ab)+'</i> '+esc(m.nom)+'</span>'; }).join("")
-    + '</div>'
-    + '<div class="np-meta" style="border-top:0 !important"><span>Effectif noté : '+cl.sur+'</span>'
-    +   '<span>Moyenne de la classe : '+(cl.moyenneClasse==null?"—":nombreFr(cl.moyenneClasse,2)+" / "+b)+'</span>'
-    +   '<span style="margin-left:auto">Le Maître chargé du cours : '+esc(state.meta.maitre||"…")+'</span></div>'
+    + '<col style="width:8%"><col style="width:7.5%"><col style="width:6.5%"></colgroup>';
+  return '<div class="a4"><div class="notes-page np-plein" style="--fs:' + policeA4(liste.length, dernier) + '">' + enteteOfficiel("eo-np")
+    + '<div class="np-title">'+esc(libellePeriode(state.notes.mois)).replace(/(\d)er /, "$1<sup>er</sup> ")+'</div>'
+    + metaNotesA4(depart, pages > 1 ? pages : 0, '<span><i>Barème</i> sur ' + b + '</span>')
+    + '<div class="np-zone"><table class="np">'+cols+head+'<tbody>'+corps+'</tbody></table></div>'
+    + '<div class="np-leg">' + act.map(function(m){ return '<span><i>'+esc(m.ab)+'</i>'+esc(m.nom)+'</span>'; }).join("") + '</div>'
+    + (dernier ? resumeA4(cl, b) + signaturesA4() : '')
+    + '</div></div>';
+}
+
+/* statistiques d'une composition, sur une feuille A4 */
+var periodeStatsForcee = null;
+function barreA4(lab, pct, coul, txt){
+  return '<div class="st-bar"><span class="l">' + lab + '</span><span class="t"><span class="f" style="width:' + Math.max(0, Math.min(100, pct)).toFixed(1) + '%;background:' + coul + '"></span></span><span class="v">' + txt + '</span></div>';
+}
+function pageStatsHtml(p){
+  var b = echelleMoyenne(), cur = statsPeriode(p), n = cur.sur;
+  var debut = '<div class="a4"><div class="notes-page np-plein st-a4">' + enteteOfficiel("eo-np")
+    + '<div class="np-title">Statistiques de la classe</div>'
+    + metaNotesA4(0, 0, '<span><i>Barème</i> sur ' + b + '</span>')
+    + '<p class="st-sous">' + esc(libellePeriode(p)) + '</p>';
+  if(!n) return debut + '<p class="st-rien" style="text-align:center;margin-top:12mm">Aucune note saisie pour cette composition.</p></div></div>';
+  var pc = function(k){ return Math.round(k / n * 100); };
+  var cartes = [["Moyenne de la classe", cur.moy == null ? "—" : nombreFr(cur.moy, 2), "sur " + b],
+    ["Réussite", pc(cur.ok) + " %", cur.ok + " / " + n + " à la moyenne"],
+    ["Garçons", cur.g == null ? "—" : nombreFr(cur.g, 2), cur.ng + " noté" + (cur.ng > 1 ? "s" : "")],
+    ["Filles", cur.f == null ? "—" : nombreFr(cur.f, 2), cur.nf + " notée" + (cur.nf > 1 ? "s" : "")]];
+  var niveaux = [["Excellent","#0b6e4f"],["Très bien","#118a63"],["Bien","#2a9d74"],["Assez bien","#6aa84f"],["Passable","#c27a12"],["Insuffisant","#c0392b"]], cpt = {};
+  niveaux.forEach(function(x){ cpt[x[0]] = 0; }); cur.liste.forEach(function(x){ cpt[appreciation(x.b.moy)]++; });
+  var rep = niveaux.map(function(x){ var k = cpt[x[0]]; return barreA4(x[0], k / n * 100, x[1], k + " élève" + (k > 1 ? "s" : "") + " (" + pc(k) + " %)"); }).join("");
+  var mats = matieresActives().map(function(mt){
+    var t = []; cur.liste.forEach(function(x){ var v = noteDe(x.e, mt.code, p); if(v != null) t.push(v); });
+    var m = moyenneDe(t), bar = baremeMat(mt.code), r = m == null ? 0 : m / bar;
+    return barreA4(esc(mt.nom), r * 100, r >= .6 ? "#2a9d74" : r >= .5 ? "#c27a12" : "#c0392b", m == null ? "—" : "<b>" + nombreFr(m, 2) + "</b> / " + bar);
+  }).join("");
+  var per = periodesRenseignees(), k = per.indexOf(p), suivi = per.slice(0, k + 1).map(statsPeriode).filter(function(x){ return x.sur > 0; }).slice(-6);
+  var lignes = suivi.map(function(x){
+    var e = (x.g != null && x.f != null) ? x.f - x.g : null;
+    return '<tr><td>' + esc(libellePeriode(x.m)) + '</td><td>' + (x.moy == null ? "—" : nombreFr(x.moy, 2)) + '</td><td>' + (x.g == null ? "—" : nombreFr(x.g, 2)) + '</td><td>' + (x.f == null ? "—" : nombreFr(x.f, 2)) + '</td><td>' + (e == null ? "—" : (e > 0 ? "filles +" : e < 0 ? "garçons +" : "") + nombreFr(Math.abs(e), 2)) + '</td><td>' + (x.sur ? Math.round(x.ok / x.sur * 100) + " %" : "—") + '</td></tr>';
+  }).join("");
+  var tri = cur.liste.slice().sort(function(a, c){ return c.b.moy - a.b.moy; });
+  var top = tri.slice(0, 5).map(function(x){ return '<li>' + esc(x.e.nom) + ' — ' + nombreFr(x.b.moy, 2) + '</li>'; }).join("");
+  var bas = tri.filter(function(x){ return x.b.moy < b / 2; }).reverse();
+  var basTxt = bas.length ? '<ol>' + bas.slice(0, 7).map(function(x){ return '<li>' + esc(x.e.nom) + ' — ' + nombreFr(x.b.moy, 2) + '</li>'; }).join("") + '</ol>'
+      + (bas.length > 7 ? '<p class="st-rien">… et ' + (bas.length - 7) + ' autre(s) : voir le tableau des notes.</p>' : '')
+    : '<p class="st-rien">Aucun élève sous la moyenne.</p>';
+  return debut
+    + '<div class="st-cartes">' + cartes.map(function(c){ return '<div class="st-carte">' + c[0] + '<b>' + c[1] + '</b>' + c[2] + '</div>'; }).join("") + '</div>'
+    + '<h4>Répartition des résultats<small>moyenne sur ' + b + '</small></h4><div class="st-bars">' + rep + '</div>'
+    + '<h4>Suivi par matière<small>moyenne de la classe dans chaque matière</small></h4><div class="st-bars">' + mats + '</div>'
+    + '<h4>Garçons et filles<small>' + (suivi.length > 1 ? "composition par composition" : "moyennes") + '</small></h4>'
+    + '<table class="st-t"><thead><tr><th>Composition</th><th>Classe</th><th>Garçons</th><th>Filles</th><th>Écart</th><th>Réussite</th></tr></thead><tbody>' + lignes + '</tbody></table>'
+    + '<div class="st-duo"><div><h4>Les 5 meilleurs</h4><ol>' + top + '</ol></div><div><h4>Sous la moyenne</h4>' + basTxt + '</div></div>'
     + '</div></div>';
 }
 
@@ -3877,11 +3997,14 @@ function buildCartes(){
     for(var k = 0; k < pa; k++){
       html += pageAnneeHtml(liste.slice(k*LIGNES_PAR_PAGE, (k+1)*LIGNES_PAR_PAGE), cla, k*LIGNES_PAR_PAGE, pa);
     }
-  } else if(mode === "tableau"){
+  } else if(mode === "stats"){
+    html = pageStatsHtml(periodeStatsForcee || state.notes.mois);
+  } else if(mode === "tableau" || mode === "tableaustats"){
     var pages = Math.max(1, Math.ceil(liste.length / LIGNES_PAR_PAGE));
     for(var p = 0; p < pages; p++){
       html += pageTableauHtml(liste.slice(p*LIGNES_PAR_PAGE, (p+1)*LIGNES_PAR_PAGE), cl, p*LIGNES_PAR_PAGE, liste.length, pages);
     }
+    if(mode === "tableaustats") html += pageStatsHtml(state.notes.mois);
   } else {
     var choisis = selectionBulletins ? liste.filter(function(e){ return selectionBulletins.indexOf(e.id) >= 0; }) : liste;
     if(!choisis.length) choisis = liste;
@@ -3920,6 +4043,8 @@ function fitCartes(){
     n.textContent = feuilles.length + " feuille" + (feuilles.length>1?"s":"") + " A4 — "
       + (mode === "annee" ? "résultats de fin d'année."
         : mode === "tableau" ? "tableau des notes de la classe."
+        : mode === "stats" ? "statistiques de la composition."
+        : mode === "tableaustats" ? "tableau des notes et statistiques."
         : "cartes à découper et à coller dans le carnet.");
   }
 }
@@ -4762,7 +4887,7 @@ var HUBS = {accueil:["acHub","acRetour"], organisation:["orgHub","orgRetour"], p
 var RUBRIQUE_DE = {journal:"organisation", cepe:"notes", calendrier:"organisation", stats:"notes", visites:"plus", inventaire:"plus", taches:"organisation", doc:"documents", ecole:"plus", agenda:"organisation", edt:"organisation", fourn:"plus", manuels:"plus", blocnotes:"plus", textes:"plus", saisie:"eleves", appel:"eleves", groupes:"eleves", vie:"eleves", scolarite:"eleves", alpha:"eleves", synthese:"eleves", notes:"notes", annee:"notes", feuille:"documents", cartes:"documents"};
 var DERNIERE_VUE = {eleves:"saisie", notes:"notes"};
 var vueActive = null, rubriqueActive = "accueil";
-var TITRES_CARTES = {cartes:"Bulletins scolaires", tableau:"Tableau des notes", annee:"Résultats de fin d'année"};
+var TITRES_CARTES = {cartes:"Bulletins scolaires", tableau:"Tableau des notes", stats:"Statistiques de la composition", tableaustats:"Tableau des notes et statistiques", annee:"Résultats de fin d'année"};
 
 function animer(n){ if(!n) return; n.classList.remove("entre"); void n.offsetWidth; n.classList.add("entre"); }
 function majFab(){
@@ -4822,7 +4947,7 @@ function fermerDocument(){
 function ouvrirDocument(d){
   if(d.indexOf("d:") === 0){ docType = d.slice(2); allerRubrique("documents", "doc"); return; }
   if(d === "feuille"){ allerRubrique("documents", "feuille"); return; }
-  if(d === "cartes" || d === "tableau" || d === "annee"){ el("f_cartesMode").value = d; allerRubrique("documents", "cartes"); return; }
+  if(d === "cartes" || d === "tableau" || d === "annee" || d === "stats" || d === "tableaustats"){ el("f_cartesMode").value = d; allerRubrique("documents", "cartes"); return; }
   allerRubrique("eleves", d);   /* liste de classe, scolarité, synthèse : imprimées depuis leur vue */
 }
 function majTitreCartes(){
@@ -4872,7 +4997,8 @@ function nomDocument(ext){
   if(vueActive === "annee") return "resultats-fin-annee-" + classe + "." + ext;
   if(vueActive === "cartes"){
     var mode = el("f_cartesMode") ? el("f_cartesMode").value : "cartes";
-    if(mode === "tableau") return "composition-" + mois + "-" + classe + "." + ext;
+    if(mode === "tableau" || mode === "tableaustats") return "composition-" + mois + "-" + classe + "." + ext;
+    if(mode === "stats") return "statistiques-" + mois + "-" + classe + "." + ext;
     if(mode === "annee") return "resultats-fin-annee-" + classe + "." + ext;
     return "bulletins-scolaires-" + mois + "-" + classe + "." + ext;
   }
@@ -4899,6 +5025,7 @@ function imprimer(){
   if(requestedView === "notes") printMode = "tableau";
   else if(requestedView === "annee") printMode = "annee";
   else if(requestedView === "cartes") printMode = oldMode || "cartes";
+  else if(requestedView === "stats" && typeof stCompo !== "undefined" && stCompo){ printMode = "stats"; periodeStatsForcee = stCompo; }
 
   ["saisie","appel","groupes","vie","scolarite","alpha","synthese","feuille","notes","annee","cartes"].forEach(function(k){
     document.body.classList.remove("pr-"+k);
@@ -4906,7 +5033,7 @@ function imprimer(){
 
   if(printMode){
     el("f_cartesMode").value = printMode;
-    impressionForcee = true; buildCartes(); fitCartes(); impressionForcee = false;
+    impressionForcee = true; buildCartes(); fitCartes(); impressionForcee = false; periodeStatsForcee = null;
     document.body.classList.add("pr-cartes");
   } else {
     document.body.classList.add("pr-"+requestedView);
@@ -4995,7 +5122,7 @@ function cartesAutonome(){
   var stage = el("cartesStage");
   var styles = Array.prototype.map.call(document.querySelectorAll("style"), function(n){ return n.textContent; }).join("\n");
   var mode = el("f_cartesMode").value;
-  var titre = (mode === "tableau" ? "Composition" : mode === "annee" ? "Résultats de fin d’année" : "Bulletin scolaire")
+  var titre = (mode === "tableau" || mode === "tableaustats" ? "Composition" : mode === "stats" ? "Statistiques" : mode === "annee" ? "Résultats de fin d’année" : "Bulletin scolaire")
     + " — " + state.notes.mois + (state.meta.classe ? " — " + state.meta.classe : "");
   var corps = [].slice.call(stage.querySelectorAll(".a4")).map(function(f){
     return '<div class="a4">' + f.innerHTML + '</div>';
@@ -7390,7 +7517,7 @@ function pageEnImage(node, css, echelle){
         c.toBlob(function(b){
           if(!b) return ko(new Error("image"));
           b.arrayBuffer().then(function(buf){ ok({data:new Uint8Array(buf), w:c.width, h:c.height}); });
-        }, "image/jpeg", 0.86);
+        }, "image/jpeg", 0.92);
       }catch(e){ ko(e); }
     };
     img.onerror = function(){ ko(new Error("rendu")); };
@@ -7430,7 +7557,7 @@ function fabriquerPdf(){
     var suivante = function(){
       if(i >= feuilles.length) return Promise.resolve(images);
       el("fabPdfTxt").textContent = "Page " + (i + 1) + " / " + feuilles.length + "…";
-      return pageEnImage(feuilles[i], css, feuilles.length > 12 ? 1.6 : 2).then(function(im){ images.push(im); i++; return suivante(); });
+      return pageEnImage(feuilles[i], css, feuilles.length > 12 ? 2 : feuilles.length > 6 ? 2.5 : 3).then(function(im){ images.push(im); i++; return suivante(); });
     };
     return suivante();
   }).then(pdfDepuisImages);
@@ -7629,6 +7756,7 @@ el("acInstallBtn").addEventListener("click", function(){
 
 /* ---------- « Quoi de neuf » après une mise à jour ---------- */
 var NOUVEAUTES = [
+  ["2.7.0", ["Tableau des notes et résultats de fin d'année : la feuille remplit toute la page A4, avec une écriture plus grande, un résumé (moyenne, plus forte et plus faible, réussite) et la place des signatures","Nouvelle feuille « Statistiques de la composition » sur une page A4 (Documents › Compositions, ou Imprimer depuis Statistiques), et « Tableau des notes + statistiques »","PDF « Envoyer » plus net"]],
   ["2.6.1", ["Aide : nouvelles questions sur l'enregistrement, la sauvegarde de sécurité, la restauration et la corbeille"]],
   ["2.6.0", ["Cahier journal : compteur d'exécution du programme (leçons et séances faites, prévues, restantes, reportées), en haut du cahier et en document « État d'exécution du programme »","Une séance plus récente marquée Faite valide automatiquement les séances précédentes de la discipline","Semaine bis : « Reprendre en semaine bis » refait la même page à de nouvelles dates et décale la suite","Import de la répartition : vous choisissez le lundi de départ"]],
   ["2.5.3", ["Actions rapides : toutes celles que vous cochez s'affichent sur l'accueil (plus de limite à 4)"]],
@@ -8001,7 +8129,7 @@ function renderDocsCompos(){
   el("docsCompos").innerHTML = per.length ? per.slice().reverse().map(function(p, i){
     var cl = classement(p);
     return '<div class="doc doc-compo" style="--i:' + i + '"><span class="feuille"></span><span><b>' + esc(libellePeriode(p)) + '</b><small>' + (comptePourAnnee(p) ? "Compte pour l'année" : "Ne compte pas") + ' · ' + cl.sur + ' élève(s) · moyenne ' + (cl.moyenneClasse == null ? "—" : nombreFr(cl.moyenneClasse, 2)) + '</small>'
-      + '<span class="doc-btns"><button type="button" class="btn btn-sm" data-compo-doc="tableau" data-p="' + esc(p) + '">Tableau des notes</button><button type="button" class="btn btn-sm" data-compo-doc="cartes" data-p="' + esc(p) + '">Bulletins</button><button type="button" class="btn btn-sm" data-compo-doc="honneur" data-p="' + esc(p) + '">Tableau d\'honneur</button></span></span></div>';
+      + '<span class="doc-btns"><button type="button" class="btn btn-sm" data-compo-doc="tableau" data-p="' + esc(p) + '">Tableau des notes</button><button type="button" class="btn btn-sm" data-compo-doc="stats" data-p="' + esc(p) + '">Statistiques</button><button type="button" class="btn btn-sm" data-compo-doc="cartes" data-p="' + esc(p) + '">Bulletins</button><button type="button" class="btn btn-sm" data-compo-doc="honneur" data-p="' + esc(p) + '">Tableau d\'honneur</button></span></span></div>';
   }).join("") + '<button class="doc" type="button" data-doc="d:recap"><span class="feuille"></span><span><b>Toutes les compositions</b><small>Moyennes de chaque composition, moyenne annuelle et rang, sur une feuille</small></span></button>'
   : '<p class="hint" style="grid-column:1/-1;margin:0">Aucune composition saisie pour l\'instant. Elles apparaîtront ici dès que des notes seront entrées.</p>';
 }
@@ -8937,7 +9065,7 @@ function tableauMatieresEleve(e){
 }
 
 /* ---------- réglages d'apparence (propres à ce téléphone) ---------- */
-var APP_VERSION = "2.6.1";
+var APP_VERSION = "2.7.0";
 var PREFS = "tabrecap.prefs";
 function lirePrefs(){ try{ return JSON.parse(localStorage.getItem(PREFS) || "{}") || {}; }catch(e){ return {}; } }
 function ecrirePrefs(p){ try{ localStorage.setItem(PREFS, JSON.stringify(p)); }catch(e){} }
