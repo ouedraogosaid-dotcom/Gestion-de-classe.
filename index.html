@@ -1406,7 +1406,8 @@ body.leger .appbar, body.leger .bottomnav{backdrop-filter:none; -webkit-backdrop
 .notes-page.np-plein table.np td.nm2{padding-left:2mm; line-height:1.1}
 .notes-page.np-plein table.np td.n{text-align:center; color:#555}
 .notes-page.np-plein table.np td.r{font-weight:700}
-.notes-page.np-plein table.np td.r.bas{color:#b3261e}
+.notes-page.np-plein table.np td.r.bas, .notes-page.np-plein table.np tr.sous td{color:#b3261e !important}
+.notes-page.np-plein table.np tr.sous td.nm2{font-weight:600}
 .notes-page.np-plein table.np td sup{font-size:.6em}
 .notes-page.np-plein .np-leg{margin-top:3mm; border:1px solid #8a8272 !important; font-size:10.5px; padding:1.6mm 2.6mm; display:flex; flex-wrap:wrap; gap:4px 14px}
 .notes-page.np-plein .np-leg i{font-style:normal; color:#444; text-transform:uppercase; font-size:8.5px; letter-spacing:.08em; margin-right:3px}
@@ -3846,7 +3847,7 @@ function pageAnneeHtml(liste, cl, depart, pages){
     + '<th class="v">' + (estCM2() ? "Moy. compos." : "Moy. trim.") + '</th><th class="v">' + (estCM2() ? "CEPE" : "Passage") + '</th><th class="v">Moy. ann.</th><th class="v">Rang</th><th class="v">Décision</th></tr>';
   var corps = liste.map(function(e, i){
     var a = bilanAnnuel(e);
-    return '<tr><td class="n">'+(depart+i+1)+'</td><td class="nm2">'+esc(e.nom)+'</td>'
+    return '<tr'+(a.annuelle != null && a.annuelle < Number(state.notes.seuil) ? ' class="sous"' : '')+'><td class="n">'+(depart+i+1)+'</td><td class="nm2">'+esc(e.nom)+'</td>'
       + mois.map(function(m){ var v = moyennePeriode(e, m); return '<td class="v">'+(v==null?"":nombreFr(v,2))+'</td>'; }).join("")
       + '<td class="r">'+(a.moyComp==null?"":nombreFr(a.moyComp,2))+'</td>'
       + '<td class="r">'+(estCM2() ? esc(resultatCepe(e)) : (a.passage==null?"":nombreFr(a.passage,2)))+'</td>'
@@ -3917,7 +3918,7 @@ function pageTableauHtml(liste, cl, depart, total, pages){
     + '<th class="v">Total<br>/' + totalPossible + '</th><th class="v">Moy.<br>/' + b + '</th><th class="v">Rang</th></tr></thead>';
   var corps = liste.map(function(e, i){
     var bi = bilan(e);
-    return '<tr><td class="n">'+(depart+i+1)+'</td><td class="nm2">'+esc(e.nom)+'</td>'
+    return '<tr'+(bi.nb && bi.moy < b / 2 ? ' class="sous"' : '')+'><td class="n">'+(depart+i+1)+'</td><td class="nm2">'+esc(e.nom)+'</td>'
       + act.map(function(m){ var v = noteDe(e, m.code); return '<td class="v">'+(v==null?"":nombreFr(v))+'</td>'; }).join("")
       + '<td class="r">'+(bi.nb?nombreFr(bi.tot):"")+'</td>'
       + '<td class="r'+(bi.nb && bi.moy < b / 2 ? ' bas' : '')+'">'+(bi.nb?nombreFr(bi.moy,2):"")+'</td>'
@@ -7772,6 +7773,7 @@ el("acInstallBtn").addEventListener("click", function(){
 
 /* ---------- « Quoi de neuf » après une mise à jour ---------- */
 var NOUVEAUTES = [
+  ["2.7.2", ["Tableau des notes : la ligne entière des élèves qui n'ont pas la moyenne est écrite en rouge (aussi à l'impression) ; résultats de fin d'année : en rouge sous la moyenne d'admission"]],
   ["2.7.1", ["Tableau des notes et résultats de fin d'année rangés par ordre de mérite (choix « Ordre des élèves » : mérite ou alphabétique)"]],
   ["2.7.0", ["Tableau des notes et résultats de fin d'année : la feuille remplit toute la page A4, avec une écriture plus grande, un résumé (moyenne, plus forte et plus faible, réussite) et la place des signatures","Nouvelle feuille « Statistiques de la composition » sur une page A4 (Documents › Compositions, ou Imprimer depuis Statistiques), et « Tableau des notes + statistiques »","PDF « Envoyer » plus net"]],
   ["2.6.1", ["Aide : nouvelles questions sur l'enregistrement, la sauvegarde de sécurité, la restauration et la corbeille"]],
@@ -9082,7 +9084,7 @@ function tableauMatieresEleve(e){
 }
 
 /* ---------- réglages d'apparence (propres à ce téléphone) ---------- */
-var APP_VERSION = "2.7.1";
+var APP_VERSION = "2.7.2";
 var PREFS = "tabrecap.prefs";
 function lirePrefs(){ try{ return JSON.parse(localStorage.getItem(PREFS) || "{}") || {}; }catch(e){ return {}; } }
 function ecrirePrefs(p){ try{ localStorage.setItem(PREFS, JSON.stringify(p)); }catch(e){} }

@@ -43,6 +43,7 @@ Si le navigateur est réinitialisé ou le téléphone perdu, elles sont perdues 
 
 ## Historique
 
+- **2.7.2** — Tableau des notes : ligne entière en rouge (nom en gras) pour les élèves sous la moyenne, y compris à l'impression ; résultats de fin d'année : en rouge sous la moyenne d'admission.
 - **2.7.1** — Tableau des notes et résultats de fin d'année rangés par ordre de mérite par défaut (rang 1 en haut, ex aequo dans l'ordre alphabétique, élèves sans note à la fin) ; choix « Ordre des élèves » (mérite / alphabétique), retenu sur le téléphone.
 - **2.7.0** — Feuilles A4 pleine page : tableau des notes (écriture adaptée au nombre d'élèves, rang 1er/2e, moyennes sous la moyenne en rouge, résumé effectif/moyenne/plus forte-plus faible/réussite, signatures du maître et du directeur — une seule si c'est la même personne) et résultats de fin d'année ; nouvelle feuille « Statistiques de la composition » (cartes, répartition, matières, garçons/filles, 5 meilleurs, élèves sous la moyenne) et « Tableau des notes + statistiques » ; l'impression depuis l'onglet Statistiques utilise cette feuille ; PDF « Envoyer » plus net (résolution ×3 jusqu'à 6 pages, JPEG 0,92).
 - **2.6.1** — Aide : FAQ sauvegarde (enregistrement local, sauvegarde de sécurité, restauration, corbeille).
