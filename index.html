@@ -4555,13 +4555,16 @@ el("btnClNew").addEventListener("click", function(){
 });
 el("btnClDup").addEventListener("click", function(){
   if(dossier.classes.length >= MAX_CLASSES){ toast("Nombre maximum de classes atteint."); return; }
+  var nomCopie = window.prompt("Nom de la nouvelle classe (ex. CE1) :", "");
+  if(nomCopie === null) return;
   avantModif(false);
   var copie = normalize(JSON.parse(JSON.stringify(state)));
   copie.modifie = new Date().toISOString();
   copie.salle = "";
   copie.id = uid();
   copie.demo = false;
-  copie.nom = (state.nom || state.meta.classe || "Classe") + " (copie)";
+  copie.nom = txt(nomCopie.trim()) || (state.nom || state.meta.classe || "Classe") + " (copie)";
+  if(nomCopie.trim()) majNomImprime(copie, copie.nom);
   copie.eleves = copie.eleves.map(function(e){ e.id = uid(); return e; });
   copie.notes.data = {};            /* l'en-tête et la liste sont copiées, pas les notes */
   dossier.classes.push(copie);
@@ -4572,8 +4575,18 @@ el("btnClRen").addEventListener("click", function(){
   if(n === null) return;
   avantModif(false);
   state.nom = txt(n.trim());
-  touch(); renderClasses();
+  majNomImprime(state, state.nom);
+  touch(); renderAll();
 });
+/* le nom de la classe est aussi celui imprimé sur les feuilles (champ « Classe » des réglages) :
+   une classe renommée (ou copiée) ne doit pas garder le nom de l'ancienne sur ses PDF */
+function majNomImprime(c, nom){
+  nom = String(nom || "").trim(); if(!nom) return;
+  var auto = devinerNiveaux(c.meta.classe).join(",") === c.niveaux.join(",");
+  c.meta.classe = nom;
+  var nv = devinerNiveaux(nom);
+  if(auto && nv.length) c.niveaux = nv;
+}
 el("btnClDel").addEventListener("click", function(){
   if(dossier.classes.length < 2) return;
   var nom = nomClasse(state);
@@ -7773,6 +7786,7 @@ el("acInstallBtn").addEventListener("click", function(){
 
 /* ---------- « Quoi de neuf » après une mise à jour ---------- */
 var NOUVEAUTES = [
+  ["2.7.3", ["Classe renommée ou copiée : son nouveau nom est aussi celui imprimé sur les feuilles et les PDF (avant, la copie d'une classe de CE2 restait marquée CE2)"]],
   ["2.7.2", ["Tableau des notes : la ligne entière des élèves qui n'ont pas la moyenne est écrite en rouge (aussi à l'impression) ; résultats de fin d'année : en rouge sous la moyenne d'admission"]],
   ["2.7.1", ["Tableau des notes et résultats de fin d'année rangés par ordre de mérite (choix « Ordre des élèves » : mérite ou alphabétique)"]],
   ["2.7.0", ["Tableau des notes et résultats de fin d'année : la feuille remplit toute la page A4, avec une écriture plus grande, un résumé (moyenne, plus forte et plus faible, réussite) et la place des signatures","Nouvelle feuille « Statistiques de la composition » sur une page A4 (Documents › Compositions, ou Imprimer depuis Statistiques), et « Tableau des notes + statistiques »","PDF « Envoyer » plus net"]],
@@ -9084,7 +9098,7 @@ function tableauMatieresEleve(e){
 }
 
 /* ---------- réglages d'apparence (propres à ce téléphone) ---------- */
-var APP_VERSION = "2.7.2";
+var APP_VERSION = "2.7.3";
 var PREFS = "tabrecap.prefs";
 function lirePrefs(){ try{ return JSON.parse(localStorage.getItem(PREFS) || "{}") || {}; }catch(e){ return {}; } }
 function ecrirePrefs(p){ try{ localStorage.setItem(PREFS, JSON.stringify(p)); }catch(e){} }
